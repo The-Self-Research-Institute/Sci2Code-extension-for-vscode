@@ -352,7 +352,8 @@
         {
           "type": "webview",
           "id": "sci2code.panel",
-          "name": "Sci2Code"
+          "name": "Sci2Code",
+          "icon": "resources/zotero.svg"
         }
       ]
     },
@@ -429,15 +430,15 @@
     "@types/mocha": "^10.0.9",
     "@types/node": "~20.17.6",
     "@types/vscode": "^1.95.0",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "@vscode/test-cli": "^0.0.9",
     "@vscode/test-electron": "^2.4.1",
     "@vscode/test-web": "*",
     "assert": "^2.1.0",
     "buffer": "^6.0.3",
-    "crypto-browserify": "^3.12.1",
-    "eslint": "^8.57.1",
+    "crypto-browserify": "^3.5.1",
+    "eslint": "^10.16.0",
     "https-browserify": "^1.0.0",
     "path-browserify": "^1.0.1",
     "process": "^0.11.10",
