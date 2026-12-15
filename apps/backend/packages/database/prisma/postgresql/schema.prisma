@@ -1,0 +1,14 @@
+// Server database (API and worker deployments).
+// Models are added by future backend modules; keep this schema and prisma/sqlite/schema.prisma
+// in sync. The connection URL is supplied at runtime through the driver adapter.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/generated/postgresql"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}

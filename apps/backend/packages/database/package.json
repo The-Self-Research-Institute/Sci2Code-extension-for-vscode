@@ -1,0 +1,38 @@
+{
+  "name": "@sci2code/database",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Database access for the Sci2Code backend: Prisma schemas (PostgreSQL, SQLite) and client factory.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "prisma"
+  ],
+  "scripts": {
+    "generate": "prisma generate --schema prisma/postgresql/schema.prisma && prisma generate --schema prisma/sqlite/schema.prisma",
+    "build": "pnpm run generate && tsc -p tsconfig.json",
+    "typecheck": "pnpm run generate && tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "validate": "prisma validate --schema prisma/postgresql/schema.prisma && prisma validate --schema prisma/sqlite/schema.prisma",
+    "clean": "node -e \"for (const d of ['dist','src/generated']) require('node:fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "prisma": "7.10.1",
+    "typescript": "~6.0.3"
+  }
+}

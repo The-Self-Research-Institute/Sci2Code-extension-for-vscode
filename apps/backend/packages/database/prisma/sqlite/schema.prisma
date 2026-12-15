@@ -1,0 +1,13 @@
+// Embedded database (local/desktop development and tests).
+// Keep in sync with prisma/postgresql/schema.prisma.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/generated/sqlite"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlite"
+}

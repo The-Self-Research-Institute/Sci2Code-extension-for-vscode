@@ -1,0 +1,67 @@
+{
+  "name": "sci2code",
+  "displayName": "Sci2Code",
+  "description": "Sci2Code for Visual Studio Code.",
+  "version": "2.0.0",
+  "private": true,
+  "publisher": "SelfResearchInstitute",
+  "license": "MIT",
+  "author": {
+    "name": "The Self Research Institute"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/The-Self-Research-Institute/Sci2Code-extension-for-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/The-Self-Research-Institute/Sci2Code-extension-for-vscode/issues"
+  },
+  "homepage": "https://github.com/The-Self-Research-Institute/Sci2Code-extension-for-vscode#readme",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Data Science",
+    "Education"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sci2code.showApp",
+        "title": "Show App",
+        "category": "Sci2Code"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs --production",
+    "dev": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:extension": "node esbuild.config.mjs --tests && vscode-test",
+    "package": "node esbuild.config.mjs --production && node -e \"require('node:fs').copyFileSync('../../LICENSE.md','LICENSE.md')\" && vsce package --no-dependencies",
+    "clean": "node -e \"for (const d of ['dist','out','media/webview','.vscode-test']) require('node:fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@sci2code/frontend": "workspace:*",
+    "@sci2code/platform-bridge": "workspace:*",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.95.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "mocha": "^12.0.3",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

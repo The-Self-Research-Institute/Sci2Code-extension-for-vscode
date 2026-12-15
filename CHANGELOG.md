@@ -1,8 +1,17 @@
 # Change Log
 
-All notable changes to the "Sci2Code" extension will be documented in this file.
+All notable changes to Sci2Code are documented in this file. Entries up to 1.0.12 describe the
+previous single-package VS Code extension.
 
 ## [Unreleased]
+
+### Changed
+- **Repository rebuilt as a monorepo foundation.** The previous extension implementation was
+  removed; the repository now contains `apps/frontend` (shared React app for browser, Electron and
+  the VS Code webview), `apps/backend` (NestJS API and worker) and `apps/sci2code` (new VS Code
+  extension host), with pnpm workspaces, Turborepo, shared lint/format/type-check standards,
+  Vitest/Playwright/VS Code extension tests, Docker deployment foundations and CI.
+- No product features are included yet; the 1.0.12 features below are not part of the rebuild.
 
 ## [1.0.12] - 2026-11-18
 

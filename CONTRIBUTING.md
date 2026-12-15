@@ -40,48 +40,28 @@ Small fixes (typos, obvious bugs) via fork + PR are fine without a formal reques
 
 ## Development Setup
 
-If you want to run the extension locally for development:
+Requirements: Node.js 22.12+ and pnpm 10.34+ (`npm install --global pnpm@10.34.10`).
 
-1.  **Install dependencies**:
-    ```bash
-    pnpm i
-    ```
-2.  **Compile the project**:
-    ```bash
-    pnpm run compile
-    ```
-3.  **Run in Watch Mode**:
-    ```bash
-    pnpm run watch
-    ```
-4.  **Debug**:
-    *   Open the project in VS Code.
-    *   Press `F5` or select **Run -> Start Debugging**.
-    *   A new VS Code window will open with the extension loaded.
+```bash
+pnpm install        # install all workspace packages
+pnpm build          # build everything (Turborepo, dependency order)
+pnpm check          # format check, lint, type-check, build, unit tests, architecture check
+```
+
+The [README](README.md) describes the repository layout, the architectural boundaries and every
+build, test and Docker command. To debug the VS Code extension, run `pnpm build`, open the
+repository in VS Code and start the **Run Sci2Code Extension** launch configuration (`F5`).
 
 ## Running Tests
 
-*   Run `pnpm test` to execute the test suite.
-
-## Project Structure
-
-To help you navigate the codebase, here is an overview of the key directories in `src/`:
-
-*   **`src/api/`**: Interaction with external APIs (Zotero).
-*   **`src/auth/`**: Authentication services and session management.
-*   **`src/features/`**: Core extension logic.
-    *   `docCompletion.ts`: Handles JSDoc/PyDoc citation autocompletion triggers.
-    *   `insertCitationCommand.ts`: Logic for the "Insert Citation" command palette action.
-    *   `templateService.ts`: Manages citation templates and placeholder replacement.
-*   **`src/providers/`**: VS Code TreeView and Authentication providers.
-    *   `sidebarProvider.ts`: Controls the Zotero Sidebar view.
-    *   `authProvider.ts`: Integrates with VS Code's authentication API.
-*   **`src/zotero/`**: Zotero-specific data models and types.
-*   **`src/utils/`**: Helper functions and utilities.
+* `pnpm test` runs the Vitest suites (frontend, backend, extension host logic).
+* `pnpm test:e2e` runs the Playwright browser and Electron tests (first run:
+  `pnpm --filter @sci2code/frontend exec playwright install chromium`).
+* `pnpm test:extension` runs the extension-host tests inside a downloaded VS Code instance.
 
 ## Pull Request Process
 
-1.  Ensure that you have added tests that prove your fix is effective or that your feature works.
+1.  Ensure that you have added tests that prove your fix is effective or that your feature works, and that `pnpm check` passes.
 2.  Update the `README.md` or documentation with details of changes to the interface, if applicable.
 3.  Fill out the Pull Request Template with a clear description of your changes.
 4.  Address review comments. Only maintainers merge into `main`.

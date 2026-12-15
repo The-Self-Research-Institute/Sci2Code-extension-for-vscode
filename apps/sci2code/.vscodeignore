@@ -1,0 +1,8 @@
+# Ship only the bundled extension, its manifest/docs and the copied frontend build.
+**/*
+!package.json
+!README.md
+!LICENSE.md
+!dist/extension.js
+!media/icon.png
+!media/webview/**

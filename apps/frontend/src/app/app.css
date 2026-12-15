@@ -1,0 +1,26 @@
+/* Host-neutral defaults. Inside a VS Code webview the --vscode-* theme variables take effect. */
+:root {
+  color-scheme: light dark;
+  font-family: var(--vscode-font-family, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  color: var(--vscode-foreground, CanvasText);
+  background: var(--vscode-editor-background, Canvas);
+}
+
+body {
+  margin: 0;
+}
+
+.app-header,
+.app-main {
+  padding: 0 1rem;
+}
+
+.runtime {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.runtime dd {
+  margin: 0;
+}

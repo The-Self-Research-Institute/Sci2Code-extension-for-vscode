@@ -22,7 +22,7 @@ Please include:
 
 - A description of the vulnerability and its potential impact
 - Steps to reproduce, or a proof-of-concept
-- Affected area (e.g. authentication/`src/auth`, Zotero API integration/`src/api`, citation features/`src/features`)
+- Affected area (e.g. frontend/`apps/frontend`, Electron host/`apps/frontend/electron`, backend API or worker/`apps/backend`, VS Code extension/`apps/sci2code`, deployment/`deploy`)
 - Any known mitigations
 
 ## What to Expect

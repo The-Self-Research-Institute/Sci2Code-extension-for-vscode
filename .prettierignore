@@ -1,0 +1,29 @@
+# Generated output
+**/dist/
+**/dist-electron/
+**/out/
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/blob-report/
+**/src/generated/
+apps/sci2code/media/webview/
+.turbo/
+.vscode-test/
+pnpm-lock.yaml
+
+# Retained legal / governance documents: never reformat them automatically.
+LICENSE.md
+THIRD_PARTY_NOTICES.md
+CODE_OF_CONDUCT.md
+GOVERNANCE.md
+CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+citation.cff
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/
+
+# Local-only files
+docs/
+CLAUDE.md

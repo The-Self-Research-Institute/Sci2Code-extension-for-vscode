@@ -1,11 +1,56 @@
-out
-dist
-node_modules
-.vscode-test/
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-electron/
+out/
+*.tsbuildinfo
 *.vsix
+apps/sci2code/media/webview/
+apps/sci2code/LICENSE.md
+**/src/generated/
+
+# Tooling caches
+.turbo/
+.eslintcache
+.vite/
+coverage/
+
+# Test artefacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.vscode-test/
 .vscode-test-web/
 
-# Local-only demo assets (not shipped with the extension)
-examples/
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Local-only documentation and agent instructions
 docs/
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Logs and OS files
 *.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local-only demo assets (not shipped)
+examples/
