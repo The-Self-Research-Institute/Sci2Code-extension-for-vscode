@@ -1,0 +1,24 @@
+# Local development dependencies. Applications run on the host with `pnpm dev`.
+#   docker compose -f deploy/compose/compose.dev.yaml up -d
+name: sci2code-dev
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sci2code}
+      POSTGRES_USER: ${POSTGRES_USER:-sci2code}
+      # Development-only default; matches DATABASE_URL in .env.example.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

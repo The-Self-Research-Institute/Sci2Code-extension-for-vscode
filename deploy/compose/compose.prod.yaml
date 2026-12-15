@@ -1,0 +1,91 @@
+# Production stack. Run from the repository root:
+#   docker compose --env-file .env -f deploy/compose/compose.prod.yaml up -d --build
+# Only Caddy publishes ports. Electron and the VS Code extension are client distributions and
+# are not part of this stack.
+name: sci2code
+
+x-backend-build: &backend-build
+  context: ../..
+  dockerfile: deploy/docker/backend.Dockerfile
+
+x-backend-environment: &backend-environment
+  NODE_ENV: production
+  LOG_LEVEL: ${LOG_LEVEL:-log}
+  API_HOST: 0.0.0.0
+  API_PORT: '3000'
+  DATABASE_PROVIDER: postgresql
+  DATABASE_URL: postgresql://${POSTGRES_USER:-sci2code}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-sci2code}
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sci2code}
+      POSTGRES_USER: ${POSTGRES_USER:-sci2code}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+
+  api:
+    build: *backend-build
+    image: sci2code-backend:${SCI2CODE_VERSION:-local}
+    restart: unless-stopped
+    environment: *backend-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend, edge]
+
+  # Same image as the API, different entry point.
+  worker:
+    build: *backend-build
+    image: sci2code-backend:${SCI2CODE_VERSION:-local}
+    command: ['node', 'dist/src/worker.main.js']
+    restart: unless-stopped
+    environment: *backend-environment
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend]
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend.Dockerfile
+    image: sci2code-frontend:${SCI2CODE_VERSION:-local}
+    restart: unless-stopped
+    networks: [edge]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SCI2CODE_DOMAIN: ${SCI2CODE_DOMAIN:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ../caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [api, frontend]
+    networks: [edge]
+
+networks:
+  backend:
+  edge:
+
+volumes:
+  postgres-data:
+  caddy-data:
+  caddy-config:

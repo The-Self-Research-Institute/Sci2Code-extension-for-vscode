@@ -1,31 +1,32 @@
 # Description
 
-Please include a summary of the change and which issue is fixed. Please also include relevant motivation and context. List any dependencies that are required for this change.
+Summarise the change, the motivation and the issue it addresses.
 
 Fixes # (issue)
 
-## Type of change
+## Affected areas
 
-Please delete options that are not relevant.
+- [ ] `apps/frontend` (shared React app / Electron host)
+- [ ] `apps/backend` (API / worker / backend packages)
+- [ ] `apps/sci2code` (VS Code extension host)
+- [ ] `deploy/`, CI or repository tooling
+
+## Type of change
 
 - [ ] Bug fix (non-breaking change which fixes an issue)
 - [ ] New feature (non-breaking change which adds functionality)
 - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
 - [ ] This change requires a documentation update
 
-## How Has This Been Tested?
+## How has this been tested?
 
-Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce. Please also list any relevant details for your test configuration
+Describe the tests you ran and how to reproduce them.
 
-- [ ] Test A
-- [ ] Test B
+## Checklist
 
-## Checklist:
-
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
+- [ ] `pnpm check` passes (format, lint, type-check, build, unit tests, architecture check)
+- [ ] E2E (`pnpm test:e2e`) and extension-host tests (`pnpm test:extension`) pass where relevant
+- [ ] Architectural boundaries in `.claude/rules/architecture.md` are respected
 - [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
+- [ ] I have updated the documentation (README, CHANGELOG) where needed
+- [ ] No secrets, `.env` files or local-only files are included

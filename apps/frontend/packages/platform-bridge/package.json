@@ -1,0 +1,17 @@
+{
+  "name": "@sci2code/platform-bridge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Validated message protocol between the shared React app and its hosts (VS Code webview, Electron).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"\""
+  }
+}

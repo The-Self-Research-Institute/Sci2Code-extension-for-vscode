@@ -24,10 +24,11 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **Environment (please complete the following information):**
- - OS: [e.g. Windows 10, macOS]
- - VS Code Version: [e.g. 1.85.0]
- - Extension Version [e.g. 1.0.0]
- - Zotero Version [e.g. 6.0]
+ - Surface: [web app, desktop app, VS Code extension, API/self-hosted deployment]
+ - OS: [e.g. Windows 11, macOS 15]
+ - App/Extension Version: [e.g. 2.0.0]
+ - VS Code Version (extension only): [e.g. 1.150.0]
+ - Browser (web app only): [e.g. Chrome 140]
 
 **Additional context**
 Add any other context about the problem here.
