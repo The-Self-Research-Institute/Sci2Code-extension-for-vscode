@@ -65,6 +65,15 @@
           "ignoreSync": true,
           "order": 0
         },
+
+        "sci2code.ontocode.url": {
+          "type": "string",
+          "default": "http://localhost",
+          "markdownDescription": "Address of the OntoCode server that receives research requirements (its gateway, for example `http://localhost` for a local Docker setup). Sci2Code posts to `/api/v1/sci2code/submissions` there. Only your Zotero user ID and username are sent, never your API key.",
+          "scope": "application",
+          "order": 1
+        },
+
         "sci2code.triggers": {
           "type": "array",
           "items": {
@@ -320,6 +329,17 @@
       {
         "command": "sci2code.openGettingStarted",
         "title": "Sci2Code: Open Getting Started"
+      },
+
+     {
+        "command": "sci2code.submitResearchRequirement",
+        "title": "Sci2Code: Submit Research Requirement",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "sci2code.mySubmissions",
+        "title": "Sci2Code: My Submissions",
+        "icon": "$(history)"
       }
     ],
     "menus": {
@@ -419,7 +439,7 @@
     "lint": "eslint src --ext ts",
     "lint:fix": "eslint src --ext ts --fix",
     "test": "vscode-test",
-    "test:unit": "tsc -p ./ && mocha --ui tdd out/test/bibtex.test.js out/test/fixes.test.js out/test/citeFlow.test.js out/test/proseSync.test.js out/test/manifest.test.js out/test/triggerRules.test.js out/test/api.test.js out/test/cache.test.js out/test/delta.test.js out/test/libraryModel.test.js out/test/manualItem.test.js",
+    "test:unit": "tsc -p ./ && mocha --ui tdd out/test/bibtex.test.js out/test/fixes.test.js out/test/citeFlow.test.js out/test/proseSync.test.js out/test/manifest.test.js out/test/triggerRules.test.js out/test/api.test.js out/test/cache.test.js out/test/delta.test.js out/test/libraryModel.test.js out/test/manualItem.test.js out/test/researchSubmit.test.js out/test/mySubmissions.test.js",
     "test-web": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=./",
     "compile-web": "webpack --config webpack.config.js --mode development --watch",
     "package": "vsce package",

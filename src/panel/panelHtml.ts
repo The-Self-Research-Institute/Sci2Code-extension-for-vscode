@@ -21,6 +21,14 @@ const ICON_CHEVRON = icon('<path d="m6 9 6 6 6-6"/>');
 const ICON_FILE_CODE = icon(
   '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m5 12-3 3 3 3"/><path d="m9 18 3-3-3-3"/>'
 );
+const ICON_BEAKER = icon(
+  '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>'
+);
+
+const ICON_HISTORY = icon(
+  '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>'
+);
+
 const ICON_LIST = icon(
   '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>'
 );
@@ -52,6 +60,7 @@ export function getPanelHtml(
   <header class="head">
     <div class="tools">
       <button class="icon" id="manual" aria-label="Add manual citation" title="Add manual citation">${ICON_PLUS}</button>
+      <button class="icon" id="researchIcon" aria-label="Submit research requirement" title="Submit research requirement">${ICON_BEAKER}</button>
       <button class="icon" id="settings" aria-label="Filter by collection or tag" title="Filter by collection or tag" aria-pressed="false">${ICON_SLIDERS}<span class="badge-dot hidden" id="filterDot"></span></button>
       <div class="conn-wrap">
         <button class="icon" id="connection" aria-haspopup="menu" aria-expanded="false" aria-label="Zotero connection" title="Zotero connection">${ICON_GEAR}</button>
@@ -115,6 +124,10 @@ export function getPanelHtml(
   <div class="quick-status">
     <button class="chip" id="target" title="Edit citation template for this language">${ICON_FILE_CODE}<span id="targetText"></span></button>
     <div class="feedback" id="feedback" aria-live="polite"></div>
+  </div>
+  <div class="research-entry">
+    <button class="btn" id="researchForm">${ICON_PLUS}<span>Submit research requirement</span></button>
+    <button class="btn secondary-btn" id="mySubmissions">${ICON_HISTORY}<span>My submissions</span></button>
   </div>
   <footer class="footer">
     <div class="split">

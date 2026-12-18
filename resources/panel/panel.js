@@ -510,6 +510,11 @@
   $("login").addEventListener("click", function () { send("login"); });
   $("keysLink").addEventListener("click", function (e) { e.preventDefault(); send("openKeys"); });
   $("manual").addEventListener("click", function () { send("manual"); });
+  ["researchIcon", "researchForm"].forEach(function (id) {
+    $(id).addEventListener("click", function () { send("researchForm"); });
+  });
+  $("mySubmissions").addEventListener("click", function () { send("mySubmissions"); });
+
   $("closePreview").addEventListener("click", function () { send("closeDetails"); });
   $("open").addEventListener("click", function () { send("openWeb"); });
   $("addToZotero").addEventListener("click", function () { send("relink", { key: model.details.key }); });

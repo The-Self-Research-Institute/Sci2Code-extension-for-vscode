@@ -1,5 +1,6 @@
 export const ZOTERO_CONTEXT_PREFIX = "zotero:";
 
+
 export const ZOTERO_CONTEXT = {
   INITIALIZED: "initialized", // default to loading state (notLoading = false when boolean is initialized)
   LOGGEDIN: "loggedIn",
@@ -21,3 +22,6 @@ export const ZOTERO_CONTEXT = {
   ADVANCED: "advanced",
   DELTA_FINDINGS_ENABLED: "deltaFindingsEnabled",
 };
+
+export const RESEARCH_FORM_COMMAND = "sci2code.submitResearchRequirement";
+export const MY_SUBMISSIONS_COMMAND = "sci2code.mySubmissions";
