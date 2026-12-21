@@ -75,4 +75,3 @@ button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-off
 .status { flex: none; font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--r-line); }
 .submission-meta { font-size: 12px; }
 .submission.gone .submission-title { color: var(--r-muted); font-weight: 400; }
-.submission .linklike { align-self: flex-start; }

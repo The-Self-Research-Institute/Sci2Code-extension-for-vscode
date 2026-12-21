@@ -23,7 +23,7 @@ import {
 const VIEW_TYPE = "sci2code.researchForm";
 const ONTOCODE_URL_SETTING = "ontocode.url";
 const DEFAULT_ONTOCODE_URL = "http://localhost";
-const OPEN_IN_OPENPROJECT = "Open in OpenProject";
+
 
 const ACCOUNT_KEYS = new Set<string>([ZOTERO_CONTEXT.LOGGEDIN, ZOTERO_CONTEXT.USERID, ZOTERO_CONTEXT.USERNAME]);
 
@@ -47,10 +47,8 @@ export class ResearchFormPanel {
   private readonly disposables: vscode.Disposable[] = [];
   private pdf: ChosenPdf | undefined;
   private busy = false;
-  private lastWorkPackageUrl: string | undefined;
   private accountTimer: NodeJS.Timeout | undefined;
  
-  private submissionLinks = new Map<string, string>();
 
   static show(context: vscode.ExtensionContext, view: ResearchView = "form"): void {
     if (ResearchFormPanel.current) {
@@ -114,18 +112,9 @@ export class ResearchFormPanel {
       case "submit":
         void this.submit(message.fields);
         break;
-      case "openWorkPackage":
-        
-        this.openWorkPackage(this.lastWorkPackageUrl);
-        break;
       case "loadSubmissions":
         void this.loadSubmissions();
-        break;
-      case "openSubmission":
-    
-        this.openWorkPackage(this.submissionLinks.get(String(message.workPackageId)));
-        break;
-        
+        break;    
       case "openSettings":
         void vscode.commands.executeCommand("workbench.action.openSettings", `sci2code.${ONTOCODE_URL_SETTING}`);
         break;
@@ -148,8 +137,8 @@ export class ResearchFormPanel {
 
  
   private postResult(outcome: SubmitOutcome): void {
-    const hasLink = isCreated(outcome) && !!outcome.workPackageUrl;
-    this.post({ type: "result", outcome: { ...outcome, workPackageUrl: undefined, hasLink } });
+    
+    this.post({ type: "result", outcome: { ...outcome, workPackageUrl: undefined } });
   }
 
   private reject(message: string, fieldErrors?: FieldErrors): void {
@@ -251,9 +240,8 @@ export class ResearchFormPanel {
       submitRequirement({ baseUrl: this.ontocodeUrl(), submitter, fields, pdf })
     );
     if (isCreated(outcome)) {
-      this.lastWorkPackageUrl = outcome.workPackageUrl;
       this.setPdf(undefined);
-      void this.notifyCreated(outcome);
+      this.notifyCreated(outcome);
     }
     this.postResult(outcome);
   }
@@ -282,39 +270,20 @@ export class ResearchFormPanel {
     }
     this.post({ type: "submissionsLoading" });
     const outcome = await fetchMySubmissions({ baseUrl: this.ontocodeUrl(), zoteroUserId: submitter.zoteroUserId });
-    this.submissionLinks = new Map();
-    if (outcome.kind === "loaded") {
-      for (const item of outcome.submissions) {
-        if (item.workPackageUrl) {
-          this.submissionLinks.set(item.workPackageId, item.workPackageUrl);
-        }
-      }
-    }
     this.post({ type: "submissions", outcome: forPage(outcome) });
   }
 
  
 
-  private async notifyCreated(outcome: CreatedOutcome): Promise<void> {
-    const actions = outcome.workPackageUrl ? [OPEN_IN_OPENPROJECT] : [];
-    const choice =
-      outcome.kind === "created"
-        ? await vscode.window.showInformationMessage(
-            `Research requirement submitted as work package #${outcome.workPackageId}.`,
-            ...actions
-          )
-        : await vscode.window.showWarningMessage(
-            `Work package #${outcome.workPackageId} was created, but the evidence PDF wasn't attached.`,
-            ...actions
-          );
-    if (choice === OPEN_IN_OPENPROJECT) {
-      this.openWorkPackage(outcome.workPackageUrl);
-    }
-  }
-
-  private openWorkPackage(url: string | undefined): void {
-    if (url) {
-      void vscode.env.openExternal(vscode.Uri.parse(url));
+   private notifyCreated(outcome: CreatedOutcome): void {
+    if (outcome.kind === "created") {
+      void vscode.window.showInformationMessage(
+        `Research requirement submitted as work package #${outcome.workPackageId}.`
+      );
+    } else {
+      void vscode.window.showWarningMessage(
+        `Work package #${outcome.workPackageId} was created, but the evidence PDF wasn't attached.`
+      );
     }
   }
 }

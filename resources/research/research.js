@@ -122,9 +122,7 @@
   }
 
   function renderResult(outcome) {
-    const openLink = outcome.hasLink
-      ? [{ label: "Open in OpenProject", run: function () { send("openWorkPackage"); } }]
-      : [];
+  
     switch (outcome.kind) {
       case "created":
         resetRequirement();
@@ -132,7 +130,7 @@
           "success",
           "Work package #" + outcome.workPackageId + " created",
           "In SHW Research Requirements." + (outcome.pdfAttached ? " Evidence PDF attached." : ""),
-          openLink.concat([viewListAction])
+          [viewListAction]
         );
         break;
       case "createdPdfFailed":
@@ -141,7 +139,7 @@
           "warning",
           "Work package #" + outcome.workPackageId + " created, but the PDF wasn't attached",
           outcome.message + " Attach it to the work package in OpenProject. Don't submit again, or the requirement will be created twice.",
-          openLink.concat([viewListAction])
+          [viewListAction]
         );
         break;
       case "rejected":
@@ -246,11 +244,6 @@
 
     if (!item.available) {
       li.appendChild(el("div", "submission-meta muted", "No longer in OpenProject"));
-    } else if (item.hasLink) {
-      const open = el("button", "linklike", "Open in OpenProject");
-      open.type = "button";
-      open.addEventListener("click", function () { send("openSubmission", { workPackageId: item.workPackageId }); });
-      li.appendChild(open);
     }
     return li;
   }
