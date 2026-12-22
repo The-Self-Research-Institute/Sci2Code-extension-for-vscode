@@ -428,27 +428,31 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.9",
-    "@types/node": "~20.17.6",
+    "@types/node": "~20.19.43",
     "@types/vscode": "^1.95.0",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
-    "@vscode/test-cli": "^0.0.9",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "@vscode/test-cli": "^0.0.16",
     "@vscode/test-electron": "^2.4.1",
-    "@vscode/test-web": "*",
+    "@vscode/test-web": "^0.0.81",
     "assert": "^2.1.0",
     "buffer": "^6.0.3",
     "crypto-browserify": "^3.5.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "https-browserify": "^1.0.0",
     "path-browserify": "^1.0.1",
     "process": "^0.11.10",
     "stream-browserify": "^3.0.0",
     "stream-http": "^3.2.0",
-    "ts-loader": "^9.5.2",
+    "ts-loader": "^9.6.2",
     "typescript": "^5.8.3",
     "url": "^0.11.4",
     "util": "^0.12.5",
-    "webpack": "^5.99.9",
-    "webpack-cli": "^5.1.4"
+    "webpack": "^5.114.1",
+    "webpack-cli": "^7.3.3"
+  },
+  "overrides": {
+    "c8": "^12.0.0",
+    "glob": "^15.0.9"
   }
 }
