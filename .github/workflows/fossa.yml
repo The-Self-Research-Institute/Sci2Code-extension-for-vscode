@@ -1,0 +1,80 @@
+# Save as .github/workflows/fossa.yml
+# Runs only when started by hand: Actions > FOSSA (manual) > Run workflow
+name: FOSSA (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What should this run do?
+        type: choice
+        default: scan only
+        options:
+          - scan only
+          - fail on new issues compared to main
+          - fail on any issue
+
+permissions:
+  contents: read
+
+env:
+  FOSSA_VERSION: 3.24.1
+  FOSSA_SHA256: d1a8c79020f465d9b4efb57d713f59a9cb7d3ed324b873238eb8178c54a8b40d
+
+jobs:
+  fossa-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FOSSA_API_KEY: ${{ secrets.FOSSA_API_KEY }}
+      BRANCH: ${{ github.ref_name }}
+      TITLE: Sci2Code (GitHub Actions)
+    steps:
+      - name: Get the code of the chosen branch
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check that the API key is set
+        run: |
+          if [ -z "$FOSSA_API_KEY" ]; then
+            echo "::error::FOSSA_API_KEY is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Install FOSSA CLI
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o fossa.tar.gz "https://github.com/fossas/fossa-cli/releases/download/v${FOSSA_VERSION}/fossa_${FOSSA_VERSION}_linux_amd64.tar.gz"
+          echo "${FOSSA_SHA256}  fossa.tar.gz" | sha256sum --check
+          mkdir -p fossa-bin
+          tar -xzf fossa.tar.gz -C fossa-bin
+          echo "$RUNNER_TEMP/fossa-bin" >> "$GITHUB_PATH"
+
+      # Every dependency here is a devDependency, which FOSSA leaves out by
+      # default. Without --include-unused-deps the scan would be empty.
+      - name: Scan the chosen branch
+        run: fossa analyze --include-unused-deps --title "$TITLE" --revision "$GITHUB_SHA" --branch "$BRANCH"
+
+      - name: Get the code of main
+        if: inputs.mode == 'fail on new issues compared to main'
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: baseline
+          persist-credentials: false
+
+      - name: Scan main and fail on new issues
+        if: inputs.mode == 'fail on new issues compared to main'
+        run: |
+          BASE_SHA="$(git -C baseline rev-parse HEAD)"
+          if [ "$BASE_SHA" = "$GITHUB_SHA" ]; then
+            echo "::error::You chose main itself. Pick another branch to compare with main."
+            exit 1
+          fi
+          (cd baseline && fossa analyze --include-unused-deps --title "$TITLE" --revision "$BASE_SHA" --branch main)
+          fossa test --revision "$GITHUB_SHA" --diff "$BASE_SHA" --timeout 900
+
+      - name: Fail on any issue
+        if: inputs.mode == 'fail on any issue'
+        run: fossa test --revision "$GITHUB_SHA" --timeout 900
