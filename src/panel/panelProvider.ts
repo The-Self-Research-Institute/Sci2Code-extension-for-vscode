@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import { randomBytes } from "crypto";
 import { contextService } from "../services/contextService";
-import { ZOTERO_CONTEXT } from "../system/constants";
+import { MY_SUBMISSIONS_COMMAND, RESEARCH_FORM_COMMAND, ZOTERO_CONTEXT } from "../system/constants";
 import { insertCitationFromSidebarCommand } from "../features/insertCitationCommand";
 import { renderTemplate, renderTemplateAt } from "../features/templateService";
 import { createManualItemInZotero } from "../features/insertCitationCommand";
@@ -231,6 +231,12 @@ export class PanelProvider implements vscode.WebviewViewProvider {
       case "manual":
         vscode.commands.executeCommand("sci2code.insertManualCitation");
         break;
+      case "researchForm":
+        vscode.commands.executeCommand(RESEARCH_FORM_COMMAND);
+        break;  
+      case "mySubmissions":
+        vscode.commands.executeCommand(MY_SUBMISSIONS_COMMAND);
+        break;  
       case "bibliography":
         vscode.commands.executeCommand("sci2code.generateBibliography", {
           scope: message.scope,

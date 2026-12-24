@@ -131,6 +131,11 @@ pre { font: 11px/1.75 var(--vscode-editor-font-family, Consolas, monospace); pad
 .feedback.ok { color: var(--s-green); }
 .feedback.warn { color: var(--s-warning); }
 
+.research-entry { border-top: 1px solid var(--s-line); padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+.research-entry .btn { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; padding: 5px 10px; }
+.research-entry .secondary-btn { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+.research-entry .secondary-btn:hover:not(:disabled) { background: var(--vscode-button-secondaryHoverBackground, var(--vscode-button-secondaryBackground)); }
+.research-entry .btn svg { width: 13px; height: 13px; }
 .footer { position: relative; border-top: 1px solid var(--s-line); padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .split { display: inline-flex; align-items: center; position: relative; }
 .split .main-action { display: inline-flex; align-items: center; gap: 7px; padding: 4px 6px; margin-left: -6px; font-size: 12px; }

@@ -19,10 +19,12 @@ import { citeInTextCommand, proseLanguageAt } from "./features/citeInTextCommand
 import { registerCitationHover } from "./features/citationHover";
 import { contextService } from "./services/contextService";
 import { libraryCache } from "./services/libraryCache";
-import { ZOTERO_CONTEXT } from "./system/constants";
+import { MY_SUBMISSIONS_COMMAND, RESEARCH_FORM_COMMAND, ZOTERO_CONTEXT } from "./system/constants";
 import { Sci2CodeAPI, CitationItem } from "./api/types";
 import { attachCodeIdToItem } from "./utils/zotero.utils";
 import { creatorDisplayName } from "./features/snippetText";
+import { ResearchFormPanel } from "./research/researchFormPanel";
+
 
 const WALKTHROUGH_ID = "SelfResearchInstitute.sci2code#sci2code.getStarted";
 const WALKTHROUGH_SHOWN_KEY = "sci2code.gettingStartedShown";
@@ -344,6 +346,9 @@ function registerStaticCommands(
     vscode.commands.registerCommand("sci2code.openGettingStarted", () =>
       vscode.commands.executeCommand("workbench.action.openWalkthrough", WALKTHROUGH_ID, false)
     ),
+    vscode.commands.registerCommand(RESEARCH_FORM_COMMAND, () => ResearchFormPanel.show(context, "form")),
+    vscode.commands.registerCommand(MY_SUBMISSIONS_COMMAND, () => ResearchFormPanel.show(context, "submissions")),
+    
     vscode.commands.registerCommand("sci2code.showLogs", () => {
       outputChannel.show(true);
     }),
